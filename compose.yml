@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./src:/app/src
+    ports:
+      - "8001:8000"
+    stdin_open: true
+    tty: true
+
+
+networks:
+  default:
